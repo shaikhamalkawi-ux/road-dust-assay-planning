@@ -1,0 +1,33 @@
+{
+  "example_status": "SYNTHETIC ILLUSTRATION - not experimental data",
+  "scope": "Historical or otherwise compatible reference only; physical fraction count, not chemical procedure count or cost. No prospective guarantee or instruction to stop or assay a witness.",
+  "already_assayed": [
+    "Fine",
+    "Medium-fine"
+  ],
+  "target_requirements_exact": {
+    "Target A": "4/5",
+    "Target B": "4/5"
+  },
+  "unmeasured_candidates": [
+    "Medium-coarse",
+    "Coarse"
+  ],
+  "additional_count_bounds": {
+    "optimistic_lower": 2,
+    "sufficient_fixed_upper": 2
+  },
+  "reference_only_witness": [
+    "Medium-coarse",
+    "Coarse"
+  ],
+  "state": "retrospective_reference_only",
+  "point_additional_count": 2,
+  "fresh_count_bounds": {
+    "optimistic_lower": 2,
+    "sufficient_fixed_upper": 2
+  },
+  "commitment_overhead_point": 2,
+  "commitment_overhead_certified": true,
+  "one_more_state": "impossible_with_one_more"
+}

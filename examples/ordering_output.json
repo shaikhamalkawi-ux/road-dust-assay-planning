@@ -1,0 +1,280 @@
+{
+  "scope": "Retrospective planning; count is physical fractions, not assay cost. Requires user-verified identities, compatible chemical bases and positive reference totals. No prospective guarantee.",
+  "target_requirements_pct": {
+    "Target A": 80.0,
+    "Target B": 80.0
+  },
+  "budget": 2,
+  "rules": {
+    "mass": {
+      "selected": [
+        "Fine",
+        "Medium-fine"
+      ],
+      "per_target": {
+        "Target A": {
+          "point_pct": 10.0,
+          "lower_pct": 10.0,
+          "upper_pct": 10.0,
+          "exact_point": "1/10",
+          "exact_lower": "1/10",
+          "exact_upper": "1/10",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        },
+        "Target B": {
+          "point_pct": 10.0,
+          "lower_pct": 10.0,
+          "upper_pct": 10.0,
+          "exact_point": "1/10",
+          "exact_lower": "1/10",
+          "exact_upper": "1/10",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "requirements": {
+        "point_count": 4,
+        "lower_count": 4,
+        "sufficient_fixed_count": 4,
+        "point_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "sufficient_fixed_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "state": "retrospective_reference_only"
+      },
+      "next_fraction": "Medium-coarse",
+      "after_one_more": {
+        "Target A": {
+          "point_pct": 65.0,
+          "lower_pct": 65.0,
+          "upper_pct": 65.0,
+          "exact_point": "13/20",
+          "exact_lower": "13/20",
+          "exact_upper": "13/20",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        },
+        "Target B": {
+          "point_pct": 55.0,
+          "lower_pct": 55.0,
+          "upper_pct": 55.0,
+          "exact_point": "11/20",
+          "exact_lower": "11/20",
+          "exact_upper": "11/20",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "stress_diagnosis": "ordering_limited",
+      "reference_action": "A fixed alternative is sufficient in the reference domain; investigate ordering before increasing count. The alternative uses reference chemistry.",
+      "point_diagnosis": "ordering_limited",
+      "point_ordering_overhead": 2
+    },
+    "finest": {
+      "selected": [
+        "Fine",
+        "Medium-fine"
+      ],
+      "per_target": {
+        "Target A": {
+          "point_pct": 10.0,
+          "lower_pct": 10.0,
+          "upper_pct": 10.0,
+          "exact_point": "1/10",
+          "exact_lower": "1/10",
+          "exact_upper": "1/10",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        },
+        "Target B": {
+          "point_pct": 10.0,
+          "lower_pct": 10.0,
+          "upper_pct": 10.0,
+          "exact_point": "1/10",
+          "exact_lower": "1/10",
+          "exact_upper": "1/10",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "requirements": {
+        "point_count": 4,
+        "lower_count": 4,
+        "sufficient_fixed_count": 4,
+        "point_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "sufficient_fixed_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "state": "retrospective_reference_only"
+      },
+      "next_fraction": "Medium-coarse",
+      "after_one_more": {
+        "Target A": {
+          "point_pct": 65.0,
+          "lower_pct": 65.0,
+          "upper_pct": 65.0,
+          "exact_point": "13/20",
+          "exact_lower": "13/20",
+          "exact_upper": "13/20",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        },
+        "Target B": {
+          "point_pct": 55.0,
+          "lower_pct": 55.0,
+          "upper_pct": 55.0,
+          "exact_point": "11/20",
+          "exact_lower": "11/20",
+          "exact_upper": "11/20",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "stress_diagnosis": "ordering_limited",
+      "reference_action": "A fixed alternative is sufficient in the reference domain; investigate ordering before increasing count. The alternative uses reference chemistry.",
+      "point_diagnosis": "ordering_limited",
+      "point_ordering_overhead": 2
+    },
+    "proxy": {
+      "selected": [
+        "Medium-coarse",
+        "Coarse"
+      ],
+      "per_target": {
+        "Target A": {
+          "point_pct": 90.0,
+          "lower_pct": 90.0,
+          "upper_pct": 90.0,
+          "exact_point": "9/10",
+          "exact_lower": "9/10",
+          "exact_upper": "9/10",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": true,
+          "state": "sufficient_under_declared_set"
+        },
+        "Target B": {
+          "point_pct": 90.0,
+          "lower_pct": 90.0,
+          "upper_pct": 90.0,
+          "exact_point": "9/10",
+          "exact_lower": "9/10",
+          "exact_upper": "9/10",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": true,
+          "state": "sufficient_under_declared_set"
+        }
+      },
+      "requirements": {
+        "point_count": 2,
+        "lower_count": 2,
+        "sufficient_fixed_count": 2,
+        "point_set": [
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "sufficient_fixed_set": [
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "state": "retrospective_reference_only"
+      },
+      "next_fraction": "Fine",
+      "after_one_more": {
+        "Target A": {
+          "point_pct": 95.0,
+          "lower_pct": 95.0,
+          "upper_pct": 95.0,
+          "exact_point": "19/20",
+          "exact_lower": "19/20",
+          "exact_upper": "19/20",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": true,
+          "state": "sufficient_under_declared_set"
+        },
+        "Target B": {
+          "point_pct": 95.0,
+          "lower_pct": 95.0,
+          "upper_pct": 95.0,
+          "exact_point": "19/20",
+          "exact_lower": "19/20",
+          "exact_upper": "19/20",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": true,
+          "state": "sufficient_under_declared_set"
+        }
+      },
+      "stress_diagnosis": "sufficient",
+      "reference_action": "The selected prefix meets all requirements throughout the declared reference domain; this is not a guarantee for a new specimen.",
+      "point_diagnosis": "passes",
+      "point_ordering_overhead": 0
+    }
+  },
+  "reference_oracle": {
+    "point_count": 2,
+    "lower_count": 2,
+    "sufficient_fixed_count": 2,
+    "point_set": [
+      "Medium-coarse",
+      "Coarse"
+    ],
+    "sufficient_fixed_set": [
+      "Medium-coarse",
+      "Coarse"
+    ],
+    "state": "retrospective_reference_only"
+  },
+  "individual_reference_minima": {
+    "Target A": 2,
+    "Target B": 2
+  },
+  "common_set_extra_over_max_individual": 0
+}

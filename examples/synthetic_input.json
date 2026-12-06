@@ -1,0 +1,43 @@
+{
+  "fractions": [
+    {
+      "id": "Fine",
+      "mass": "15",
+      "proxy_score": "60"
+    },
+    {
+      "id": "Medium-fine",
+      "mass": "25",
+      "proxy_score": "25"
+    },
+    {
+      "id": "Medium-coarse",
+      "mass": "35",
+      "proxy_score": "35/2"
+    },
+    {
+      "id": "Coarse",
+      "mass": "25",
+      "proxy_score": "5"
+    }
+  ],
+  "budget": 2,
+  "targets": {
+    "Target A": "4/5",
+    "Target B": "4/5"
+  },
+  "reference_contributions": {
+    "Target A": [
+      "15",
+      "100",
+      "70",
+      "25"
+    ],
+    "Target B": [
+      "60",
+      "25",
+      "35",
+      "75"
+    ]
+  }
+}

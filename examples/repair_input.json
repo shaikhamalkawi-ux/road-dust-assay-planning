@@ -1,0 +1,47 @@
+{
+  "fractions": [
+    {
+      "id": "Fine",
+      "mass": "40",
+      "proxy_score": "4"
+    },
+    {
+      "id": "Medium-fine",
+      "mass": "30",
+      "proxy_score": "3"
+    },
+    {
+      "id": "Medium-coarse",
+      "mass": "20",
+      "proxy_score": "20"
+    },
+    {
+      "id": "Coarse",
+      "mass": "10",
+      "proxy_score": "10"
+    }
+  ],
+  "targets": {
+    "Target A": "4/5",
+    "Target B": "4/5"
+  },
+  "reference_contributions": {
+    "Target A": [
+      "5",
+      "5",
+      "55",
+      "35"
+    ],
+    "Target B": [
+      "5",
+      "5",
+      "45",
+      "45"
+    ]
+  },
+  "already_assayed": [
+    "Fine",
+    "Medium-fine"
+  ],
+  "example_status": "SYNTHETIC ILLUSTRATION - not experimental data"
+}

@@ -1,0 +1,288 @@
+{
+  "scope": "Retrospective planning; count is physical fractions, not assay cost. Requires user-verified identities, compatible chemical bases and positive reference totals. No prospective guarantee.",
+  "target_requirements_pct": {
+    "Target A": 80.0,
+    "Target B": 80.0
+  },
+  "budget": 2,
+  "rules": {
+    "mass": {
+      "selected": [
+        "Medium-fine",
+        "Medium-coarse"
+      ],
+      "per_target": {
+        "Target A": {
+          "point_pct": 80.952381,
+          "lower_pct": 80.952381,
+          "upper_pct": 80.952381,
+          "exact_point": "17/21",
+          "exact_lower": "17/21",
+          "exact_upper": "17/21",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": true,
+          "state": "sufficient_under_declared_set"
+        },
+        "Target B": {
+          "point_pct": 30.769231,
+          "lower_pct": 30.769231,
+          "upper_pct": 30.769231,
+          "exact_point": "4/13",
+          "exact_lower": "4/13",
+          "exact_upper": "4/13",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "requirements": {
+        "point_count": 4,
+        "lower_count": 4,
+        "sufficient_fixed_count": 4,
+        "point_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "sufficient_fixed_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "state": "retrospective_reference_only"
+      },
+      "next_fraction": "Coarse",
+      "after_one_more": {
+        "Target A": {
+          "point_pct": 92.857143,
+          "lower_pct": 92.857143,
+          "upper_pct": 92.857143,
+          "exact_point": "13/14",
+          "exact_lower": "13/14",
+          "exact_upper": "13/14",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": true,
+          "state": "sufficient_under_declared_set"
+        },
+        "Target B": {
+          "point_pct": 69.230769,
+          "lower_pct": 69.230769,
+          "upper_pct": 69.230769,
+          "exact_point": "9/13",
+          "exact_lower": "9/13",
+          "exact_upper": "9/13",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "stress_diagnosis": "capacity_limited",
+      "reference_action": "Consider a larger fraction count or a different declared requirement; every count-k subset fails at least one marginal upper test.",
+      "point_diagnosis": "capacity_limited",
+      "point_ordering_overhead": 0
+    },
+    "finest": {
+      "selected": [
+        "Fine",
+        "Medium-fine"
+      ],
+      "per_target": {
+        "Target A": {
+          "point_pct": 54.761905,
+          "lower_pct": 54.761905,
+          "upper_pct": 54.761905,
+          "exact_point": "23/42",
+          "exact_lower": "23/42",
+          "exact_upper": "23/42",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        },
+        "Target B": {
+          "point_pct": 43.589744,
+          "lower_pct": 43.589744,
+          "upper_pct": 43.589744,
+          "exact_point": "17/39",
+          "exact_lower": "17/39",
+          "exact_upper": "17/39",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "requirements": {
+        "point_count": 4,
+        "lower_count": 4,
+        "sufficient_fixed_count": 4,
+        "point_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "sufficient_fixed_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "state": "retrospective_reference_only"
+      },
+      "next_fraction": "Medium-coarse",
+      "after_one_more": {
+        "Target A": {
+          "point_pct": 88.095238,
+          "lower_pct": 88.095238,
+          "upper_pct": 88.095238,
+          "exact_point": "37/42",
+          "exact_lower": "37/42",
+          "exact_upper": "37/42",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": true,
+          "state": "sufficient_under_declared_set"
+        },
+        "Target B": {
+          "point_pct": 61.538462,
+          "lower_pct": 61.538462,
+          "upper_pct": 61.538462,
+          "exact_point": "8/13",
+          "exact_lower": "8/13",
+          "exact_upper": "8/13",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "stress_diagnosis": "capacity_limited",
+      "reference_action": "Consider a larger fraction count or a different declared requirement; every count-k subset fails at least one marginal upper test.",
+      "point_diagnosis": "capacity_limited",
+      "point_ordering_overhead": 0
+    },
+    "proxy": {
+      "selected": [
+        "Fine",
+        "Medium-fine"
+      ],
+      "per_target": {
+        "Target A": {
+          "point_pct": 54.761905,
+          "lower_pct": 54.761905,
+          "upper_pct": 54.761905,
+          "exact_point": "23/42",
+          "exact_lower": "23/42",
+          "exact_upper": "23/42",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        },
+        "Target B": {
+          "point_pct": 43.589744,
+          "lower_pct": 43.589744,
+          "upper_pct": 43.589744,
+          "exact_point": "17/39",
+          "exact_lower": "17/39",
+          "exact_upper": "17/39",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "requirements": {
+        "point_count": 4,
+        "lower_count": 4,
+        "sufficient_fixed_count": 4,
+        "point_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "sufficient_fixed_set": [
+          "Fine",
+          "Medium-fine",
+          "Medium-coarse",
+          "Coarse"
+        ],
+        "state": "retrospective_reference_only"
+      },
+      "next_fraction": "Medium-coarse",
+      "after_one_more": {
+        "Target A": {
+          "point_pct": 88.095238,
+          "lower_pct": 88.095238,
+          "upper_pct": 88.095238,
+          "exact_point": "37/42",
+          "exact_lower": "37/42",
+          "exact_upper": "37/42",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": true,
+          "state": "sufficient_under_declared_set"
+        },
+        "Target B": {
+          "point_pct": 61.538462,
+          "lower_pct": 61.538462,
+          "upper_pct": 61.538462,
+          "exact_point": "8/13",
+          "exact_lower": "8/13",
+          "exact_upper": "8/13",
+          "exact_requirement": "4/5",
+          "missing_in_selected": [],
+          "missing_outside_selected": [],
+          "point_pass": false,
+          "state": "below_requirement_for_this_set"
+        }
+      },
+      "stress_diagnosis": "capacity_limited",
+      "reference_action": "Consider a larger fraction count or a different declared requirement; every count-k subset fails at least one marginal upper test.",
+      "point_diagnosis": "capacity_limited",
+      "point_ordering_overhead": 0
+    }
+  },
+  "reference_oracle": {
+    "point_count": 4,
+    "lower_count": 4,
+    "sufficient_fixed_count": 4,
+    "point_set": [
+      "Fine",
+      "Medium-fine",
+      "Medium-coarse",
+      "Coarse"
+    ],
+    "sufficient_fixed_set": [
+      "Fine",
+      "Medium-fine",
+      "Medium-coarse",
+      "Coarse"
+    ],
+    "state": "retrospective_reference_only"
+  },
+  "individual_reference_minima": {
+    "Target A": 2,
+    "Target B": 3
+  },
+  "common_set_extra_over_max_individual": 1
+}
