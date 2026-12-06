@@ -1,0 +1,92 @@
+name: Synthetic YADE missing aperture cases
+on:
+  push:
+    branches: [dem-verification-pilot]
+    paths:
+      - '.github/workflows/dem-aperture-continuation.yml'
+permissions:
+  contents: read
+jobs:
+  missing-aperture:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {diameter: '0.9', factor: '0.05', label: 'd09-f005'}
+          - {diameter: '1.2', factor: '0.05', label: 'd12-f005'}
+          - {diameter: '1.2', factor: '0.1', label: 'd12-f01'}
+    env:
+      DIAMETER: ${{ matrix.diameter }}
+      FACTOR: ${{ matrix.factor }}
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install same engine as completed partial run
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p yade_evidence
+          cp /etc/os-release yade_evidence/os-release.txt
+          sudo add-apt-repository -y universe 2>&1 | tee yade_evidence/enable_universe.log
+          sudo apt-get update 2>&1 | tee yade_evidence/apt_update.log
+          apt-cache policy yade | tee yade_evidence/apt_policy.log
+          sudo apt-get install -y --no-install-recommends yade=2022.01a-7 2>&1 | tee yade_evidence/apt_install.log
+          dpkg-query -W yade | tee yade_evidence/engine_version.txt
+          test "$(dpkg-query -W -f='${Version}' yade)" = '2022.01a-7'
+      - name: Select only the missing case from locked original
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp simulation/yade_aperture.py yade_evidence/original_yade_aperture.py
+          cd yade_evidence
+          echo "731b87384e7c6276a904771d815e8b8a480372cf26a00f28e0fcd1a6d3ea7d1a  original_yade_aperture.py" | sha256sum -c -
+          python3 - <<'PY'
+          import os, pathlib, json
+          d=float(os.environ['DIAMETER']); f=float(os.environ['FACTOR'])
+          assert (d,f) in {(0.9,0.05),(1.2,0.05),(1.2,0.1)}
+          original=pathlib.Path('original_yade_aperture.py').read_text()
+          replacements={
+              'for dmm in [0.4,0.65,0.9,1.2]:':f'for dmm in [{d!r}]:',
+              '    for factor in [0.1,0.05]:':f'    for factor in [{f!r}]:',
+              'len(rows)==8':'len(rows)==1',
+          }
+          source=original
+          for a,b in replacements.items():
+              assert source.count(a)==1
+              source=source.replace(a,b)
+          compile(source,'selected_case.py','exec')
+          pathlib.Path('selected_case.py').write_text(source)
+          pathlib.Path('case_selection.json').write_text(json.dumps(dict(diameter_mm=d,timestep_factor=f,scope='case subset only; same geometry, engine, contact law, integration, checks and horizon'),indent=2)+'\n')
+          PY
+          diff -u original_yade_aperture.py selected_case.py > case_selection.diff || test "$?" = 1
+      - name: Run one isolated missing case
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd yade_evidence
+          yade -n -x -j 1 selected_case.py 2>&1 | tee execution.log
+          python3 - <<'PY'
+          import csv,json,os
+          d=json.load(open('yade_results/qa.json'))
+          assert d['all_checks_pass'] is True and d['completed_cases']==1 and d['passed']==1
+          rows=list(csv.DictReader(open('yade_results/aperture_results.csv')))
+          assert len(rows)==1 and float(rows[0]['diameter_mm'])==float(os.environ['DIAMETER']) and float(rows[0]['timestep_factor'])==float(os.environ['FACTOR'])
+          assert rows[0]['pass_check']=='True'
+          PY
+      - name: Preserve evidence even on failure
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p yade_evidence
+          cd yade_evidence
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-yade-missing-${{ matrix.label }}
+          path: yade_evidence/
+          retention-days: 30
