@@ -1,0 +1,50 @@
+name: Synthetic YADE aperture verification
+on:
+  push:
+    branches: [dem-verification-pilot]
+    paths:
+      - 'simulation/yade_aperture.py'
+      - '.github/workflows/dem-verification.yml'
+permissions:
+  contents: read
+jobs:
+  aperture:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install official Ubuntu stable package
+        shell: bash
+        run: |
+          mkdir -p yade_evidence
+          cp /etc/os-release yade_evidence/os-release.txt
+          sudo add-apt-repository -y universe 2>&1 | tee yade_evidence/enable_universe.log
+          sudo apt-get update 2>&1 | tee yade_evidence/apt_update.log
+          apt-cache policy yade | tee yade_evidence/apt_policy.log
+          sudo apt-get install -y --no-install-recommends yade 2>&1 | tee yade_evidence/apt_install.log
+          dpkg-query -W yade | tee yade_evidence/engine_version.txt
+      - name: Execute the unmodified synthetic case
+        shell: bash
+        run: |
+          cp simulation/yade_aperture.py yade_evidence/
+          cd yade_evidence
+          sha256sum yade_aperture.py > source.sha256
+          echo "731b87384e7c6276a904771d815e8b8a480372cf26a00f28e0fcd1a6d3ea7d1a  yade_aperture.py" | sha256sum -c -
+          OMP_NUM_THREADS=1 yade -n -x -j 1 yade_aperture.py 2>&1 | tee execution.log
+          test -s yade_results/qa.json
+          python3 -c "import json; d=json.load(open('yade_results/qa.json')); assert d['all_checks_pass'] is True and d['completed_cases']==8"
+      - name: Preserve logs and results even on failure
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p yade_evidence
+          cd yade_evidence
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-yade-aperture-evidence
+          path: yade_evidence/
+          retention-days: 30
