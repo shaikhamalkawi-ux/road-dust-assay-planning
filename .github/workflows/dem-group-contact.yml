@@ -1,0 +1,58 @@
+name: Synthetic YADE four-sphere contact ablation
+on:
+  push:
+    branches: [dem-verification-pilot]
+    paths:
+      - '.github/workflows/dem-group-contact.yml'
+permissions:
+  contents: read
+jobs:
+  contact:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ['on','off']
+        factor: ['0.1','0.05']
+    env:
+      CONTACT_MODE: ${{ matrix.mode }}
+      DT_FACTOR: ${{ matrix.factor }}
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install previously verified YADE package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cp /etc/os-release evidence/os-release.txt
+          sudo add-apt-repository -y universe 2>&1 | tee evidence/enable_universe.log
+          sudo apt-get update 2>&1 | tee evidence/apt_update.log
+          apt-cache policy yade | tee evidence/apt_policy.log
+          sudo apt-get install -y --no-install-recommends yade=2022.01a-7 2>&1 | tee evidence/apt_install.log
+          dpkg-query -W yade | tee evidence/engine_version.txt
+      - name: Run one isolated synthetic contact case
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp simulation/yade_group_contact.py evidence/
+          cd evidence
+          python3 -m py_compile yade_group_contact.py
+          yade -n -x -j 1 yade_group_contact.py 2>&1 | tee execution.log
+          python3 -c "import json; assert json.load(open('group_results/qa.json'))['all_checks_pass'] is True"
+      - name: Preserve evidence, including failures
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p evidence
+          cd evidence
+          find . -type f ! -name SHA256SUMS.txt ! -path '*/__pycache__/*' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-group-${{ matrix.mode }}-${{ matrix.factor }}
+          path: evidence/
+          retention-days: 30
