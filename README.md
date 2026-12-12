@@ -1,6 +1,6 @@
 # Road-dust chemical assay planning
 
-Research companion for **Planning Chemical Characterization of Road-Dust Size Fractions: Assay Requirements, Multi-Contaminant Coverage, and the Value of Magnetic Screening**.
+Research companion for **Chemical Assay Planning for Road Dust: Minimum Fraction Counts under Incomplete Information**.
 
 **[Open the interactive planning aid (GitHub Pages)](https://shaikhamalkawi-ux.github.io/road-dust-assay-planning/)** — Pages must be enabled by the repository administrator. The self-contained [HTML application](docs/index.html) can also be downloaded and opened locally without a server or account.
 
@@ -29,6 +29,15 @@ python src/plan_fraction_panel.py examples/synthetic_input.json
 python tests/test_planner.py
 node tests/test_planner.js
 python src/build_app.py
+```
+
+## Extended exact decision diagnostics
+
+See [method documentation](docs/decision_extensions.md) for the portable target-specific Pareto and fuzzy-cut analysis, fixed/revealed mapping certificates, missing-record relevance, hypothetical regret caps, aggregate count bounds and information-restricted continuation. These additional Python routines preserve exact rational arithmetic and use synthetic examples only; the existing browser interface is unchanged.
+
+```sh
+python examples/decision_extensions_demo.py
+python tests/test_decision_extensions.py
 ```
 
 ## Scientific scope and evidence boundaries
