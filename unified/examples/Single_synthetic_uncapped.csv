@@ -1,0 +1,5 @@
+label,lower,upper,plan_a,plan_b,reference
+Fraction 1,5,5,1,1,5
+Fraction 2,12,12,1,0,12
+Fraction 3,0,inf,0,1,6
+Fraction 4,0,inf,1,0,5

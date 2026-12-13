@@ -1,0 +1,9 @@
+target,label,a,b,lower,upper,plan,reference
+Cu,Bin 1,.7,.9,0,inf,1,
+Cu,Bin 2,.7,.9,0,inf,1,
+Cu,Bin 3,.7,.9,0,inf,1,
+Cu,Bin 4,.7,.9,0,inf,0,
+Zn,Bin 1,.7,.9,0,inf,1,
+Zn,Bin 2,.7,.9,0,inf,1,
+Zn,Bin 3,.7,.9,0,inf,1,
+Zn,Bin 4,.7,.9,0,inf,0,

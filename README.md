@@ -1,51 +1,36 @@
-# Road-dust chemical assay planning
+# Road Dust Assay Planner
 
-Research companion for **Chemical Assay Planning for Road Dust: Minimum Fraction Counts under Incomplete Information**.
+Research software companion for **Decision-Specific Information Certificates for Road-Dust Chemical Assay Planning with Fuzzy Goals** (Algorithms submission-stage manuscript; not a claim of publication or acceptance).
 
-**[Open the interactive planning aid (GitHub Pages)](https://shaikhamalkawi-ux.github.io/road-dust-assay-planning/)** — Pages must be enabled by the repository administrator. The self-contained [HTML application](docs/index.html) can also be downloaded and opened locally without a server or account.
+## Use the application — ALG3-P2
 
-## Quick start
+- [Open the unified browser application](https://shaikhamalkawi-ux.github.io/road-dust-assay-planning/) (requires GitHub Pages deployment).
+- [Standalone HTML](docs/index.html): download the raw HTML and open it in a current desktop browser. The four certificate modes and original multi-target planner are included in one file.
+- [User guide](unified/README.md), [blank Excel workbook](unified/examples/Assay_Planner_Blank.xlsx), [completed synthetic workbook](unified/examples/Assay_Planner_Examples.xlsx), [CSV examples](unified/examples/).
 
-1. Select **Load synthetic example**.
-2. Read and tick the reference-conditions acknowledgement (the example is synthetic).
-3. Select **Evaluate plan**; inspect the target-specific capture, necessary and sufficient reference counts, and capacity/ordering diagnosis.
-4. Change the budget or threshold, or switch to no reference chemistry. The tool must abstain from coverage/count claims when reference chemistry is unavailable. Save the JSON result for traceability.
+Choose Compare Two Plans, Check Chemical Coverage, Estimate Required Fractions or Evaluate Multiple Chemical Goals. The original mass/size/auxiliary ranking and shared multi-target planner is available under Advanced Planning and as [legacy HTML](docs/legacy.html). The new modes support manual, Excel or CSV input, current evidence vs retrospective certificates, result CSV and browser PDF printing. Legacy inputs remain JSON. Examples are synthetic. The exact core is local-only; no network or Python is required for browser calculations. See the guide for compatibility and scope.
 
-Both four-bin examples are deliberately invented, with two chemical targets, 80% requirements and budget 2. **Load synthetic example** illustrates an insufficient budget (reference minimum: four). **Load ordering example** illustrates an ordering limitation (reference minimum: two; mass-ranked selection fails, the invented auxiliary score succeeds). Neither is an experimental sample or evidence of magnetic superiority.
+## Software and tests
 
-## Code and reproduction
-
-- `src/plan_fraction_panel.py`: original exact Python planner (standard library).
-- `src/planner_core.js`: unchanged exact-rational browser engine.
-- `src/repair_plan.py`: reference-only commitment-repair executable; its output is not a prospective recommendation.
-- `src/planner_ui.js`, `src/template.html`, `src/build_app.py`: offline browser interface and rebuild. Public presentation changes only.
-- `examples/`: synthetic inputs and Python reference results.
-- `tests/`: small public synthetic smoke checks. These do not reproduce the full private research archive.
-
-Run from the repository root:
+- Original exact planner: `src/plan_fraction_panel.py`, `src/planner_core.js`, `src/repair_plan.py`, `src/planner_ui.js`, `src/template.html`, `src/build_app.py` (legacy HTML rebuild).
+- [Extended mathematical diagnostics](docs/decision_extensions.md): target-specific Pareto and fuzzy-cut analysis, fixed/revealed mapping, missing-record relevance, hypothetical regret caps, aggregate count bounds and information-restricted continuation.
+- Unified source and synthetic fixtures: `unified/src/`, `unified/examples/`, `unified/tests/`. The standalone build does not require third-party packages.
 
 ```sh
-python src/plan_fraction_panel.py examples/synthetic_input.json
+python unified/build_standalone.py
+node unified/tests/test_budget.js unified/tests/test_cases.json.gz
+node unified/tests/test_fuzzy_and_legacy.js
 python tests/test_planner.py
 node tests/test_planner.js
-python src/build_app.py
-```
-
-## Extended exact decision diagnostics
-
-See [method documentation](docs/decision_extensions.md) for the portable target-specific Pareto and fuzzy-cut analysis, fixed/revealed mapping certificates, missing-record relevance, hypothetical regret caps, aggregate count bounds and information-restricted continuation. These additional Python routines preserve exact rational arithmetic and use synthetic examples only; the existing browser interface is unchanged.
-
-```sh
-python examples/decision_extensions_demo.py
 python tests/test_decision_extensions.py
 ```
 
-## Scientific scope and evidence boundaries
+To rebuild the unified Pages entry, copy `unified/Road_Dust_Assay_Planner.html` to `docs/index.html` after the standalone build. `python src/build_app.py` rebuilds the legacy entry only. The original public HTML is retained exactly in the unified source and `docs/legacy.html` at release.
 
-The decision unit is a disjoint physical size fraction, ordered finest to coarsest. The endpoint is the normalized calculated chemical contribution within a declared, compatible reference menu; it is not the independently measured total inventory. The tool compares mass, finest-first and optional auxiliary rankings and enumerates reference subsets. It reports exact point and declared-box bounds. The upper count refers to a fixed sufficient reference subset, and the lower count is optimistic, not a joint attainability guarantee. Input identities, units, reference domains and uncertainty assumptions require external verification. The application is a retrospective protocol-design aid, not a validated stopping rule, prediction of future coverage, environmental risk assessment or certificate of monetary savings. Counts are physical fractions, not actual assay costs.
+## Scope and evidence
 
-## Data and release scope
+Coverage refers to compatible additive chemical contributions within a declared fraction menu, not whole-sample recovery, risk or removal. Unknown values are not zero. Independent intervals, compatible units and a positive known subtotal are required in certificate modes. Fuzzy satisfaction is a declared goal score, not a probability or safety measure. Reference minima use hidden reference values retrospectively, not prospective query guarantees or measured laboratory savings. The public files do not reproduce every empirical result: original source materials and private source-linked replays are excluded pending source permissions. The manuscript and supplementary materials document source locators and conditions.
 
-Only project software, synthetic teaching fixtures and their tests are included here. Private Warsaw/Vienna source data, restricted workbooks and historical archives are not published. Full manuscript-specific empirical reproduction requires the source records and permissions described in the manuscript; this public repository alone does not reproduce all published numbers. Source citations remain in the manuscript and supplement. No third-party redistribution rights are asserted. The public repository is accessible for inspection and demonstration; the formal software license and archival release identifier remain subject to author confirmation.
+## Licenses
 
-Repository: https://github.com/shaikhamalkawi-ux/road-dust-assay-planning
+Project-owned software: [MIT](LICENSE). Original templates, synthetic examples and documentation: CC BY 4.0. See [scope and attribution](LICENSE_SCOPE.md) for the material-specific treatment. No third-party data license is asserted.
