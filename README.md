@@ -34,3 +34,7 @@ Coverage refers to compatible additive chemical contributions within a declared 
 ## Licenses
 
 Project-owned software: [MIT](LICENSE). Original templates, synthetic examples and documentation: CC BY 4.0. See [scope and attribution](LICENSE_SCOPE.md) for the material-specific treatment. No third-party data license is asserted.
+
+## Map-envelope and fixed-cut certificates (S19–S20)
+
+The [new Python source-code supplement](fixed-cut-certificates/) provides exact generic certificates, a synthetic JSON example, tests, and the S19–S20 empirical replay scripts (authorized inputs required). See the [data-access and source register](fixed-cut-certificates/DATA_ACCESS.md) for public source catalogues and controlled empirical access. The browser application remains the earlier release; no restricted empirical materials are included.

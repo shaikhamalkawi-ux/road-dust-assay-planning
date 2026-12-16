@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "synthetic_finite_boxes": 100,
+  "finite_vertices": 6400,
+  "cut_checks": 500,
+  "boundary_cases": 4
+}
